@@ -642,7 +642,8 @@ def save_tables(tables: ValueTables, path: str) -> None:
 
 def load_tables(path: str, build: Build, map_id: str, config: MdpConfig) -> ValueTables:
     grid, boss_grid, lambdas, smoke_prices = grids(config)
-    with np.load(path) as data:
+    # Close the file even if np.load fails so Windows can remove a corrupt cache entry.
+    with open(path, "rb") as fh, np.load(fh) as data:
         floors = data["boss_floors"].tolist()
         # Read the stacked boss tables once: every data["boss"] decompresses the whole array again, and a
         # slice per floor kept its own full copy alive - about 200 copies at F4000, many GB when a resumed

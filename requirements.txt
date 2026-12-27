@@ -1,3 +1,4 @@
 requests>=2.31
-numpy>=1.23
+numpy>=1.23; python_version < "3.12"
+numpy>=2.5.5; python_version >= "3.12"
 pytest>=8
